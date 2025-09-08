@@ -36,13 +36,14 @@
             profile1 = new RadioButton();
             profile2 = new RadioButton();
             ShortCutset = new CheckBox();
-            textBox1 = new TextBox();
+            shortcutTextBox = new TextBox();
             Record = new Button();
             label2 = new Label();
             listBox1 = new ListBox();
             label3 = new Label();
             listBox2 = new ListBox();
             button1 = new Button();
+            Clear = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -120,12 +121,12 @@
             ShortCutset.Text = "Set Shortcut Key";
             ShortCutset.UseVisualStyleBackColor = true;
             // 
-            // textBox1
+            // shortcutTextBox
             // 
-            textBox1.Location = new Point(12, 271);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(297, 23);
-            textBox1.TabIndex = 7;
+            shortcutTextBox.Location = new Point(12, 271);
+            shortcutTextBox.Name = "shortcutTextBox";
+            shortcutTextBox.Size = new Size(297, 23);
+            shortcutTextBox.TabIndex = 7;
             // 
             // Record
             // 
@@ -191,18 +192,29 @@
             button1.Text = "save";
             button1.UseVisualStyleBackColor = true;
             // 
+            // Clear
+            // 
+            Clear.Location = new Point(12, 300);
+            Clear.Name = "Clear";
+            Clear.Size = new Size(75, 23);
+            Clear.TabIndex = 14;
+            Clear.Text = "Clear";
+            Clear.UseVisualStyleBackColor = true;
+            Clear.Click += Clear_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(Clear);
             Controls.Add(button1);
             Controls.Add(listBox2);
             Controls.Add(label3);
             Controls.Add(listBox1);
             Controls.Add(label2);
             Controls.Add(Record);
-            Controls.Add(textBox1);
+            Controls.Add(shortcutTextBox);
             Controls.Add(ShortCutset);
             Controls.Add(profile2);
             Controls.Add(profile1);
@@ -228,12 +240,13 @@
         private RadioButton profile1;
         private RadioButton profile2;
         private CheckBox ShortCutset;
-        private TextBox textBox1;
+        private TextBox shortcutTextBox;
         private Button Record;
         private Label label2;
         private ListBox listBox1;
         private Label label3;
         private ListBox listBox2;
         private Button button1;
+        private Button Clear;
     }
 }
