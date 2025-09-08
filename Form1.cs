@@ -35,7 +35,58 @@ namespace WinFormsApp2
 
         private void listBoxMonitors_MouseDown(object sender, MouseEventArgs e)
         {
-            if (listBox1.SelectedItem == null) return;
+            if (listBoxMonitors.SelectedItem == null) return;
+            listBoxMonitors.DoDragDrop(listBoxMonitors.SelectedItem, DragDropEffects.Move);
+        }
+
+        private void listBox_DragEnter(object sender, DragEventArgs e)
+        {
+            Console.WriteLine("DragEnter イベント発生"); // Debug
+            if (e.Data.GetDataPresent(typeof(string)))
+            {
+                Console.WriteLine("DataPresent(string) は True"); // Debug
+                e.Effect = DragDropEffects.Move;
+            }
+            else
+            {
+                Console.WriteLine("DataPresent(string) は False"); // Debug
+                e.Effect = DragDropEffects.None;
+            }
+        }
+
+        private void listBox1_DragDrop(object sender, DragEventArgs e)
+        {
+            Console.WriteLine("listBox1_DragDrop イベント発生"); // Debug
+            string item = (string)e.Data.GetData(typeof(string));
+            
+            if (!listBox1.Items.Contains(item) && !listBox2.Items.Contains(item))
+            {
+                listBox1.Items.Add(item);
+                listBoxMonitors.Items.Remove(item);
+            }
+            else
+            {
+                MessageBox.Show("Duplicate item detected. Each item can only belong to one list.", "Value Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void listBox2_DragDrop(object sender, DragEventArgs e)
+        {
+            Console.WriteLine("listBox2_DragDrop イベント発生"); // Debug
+            string item = (string)e.Data.GetData(typeof(string));
+            if (!listBox2.Items.Contains(item) && !listBox1.Items.Contains(item))
+            {
+                listBox2.Items.Add(item);
+                listBoxMonitors.Items.Remove(item);
+            }
+            else
+            {
+                MessageBox.Show("Duplicate item detected. Each item can only belong to one list.", "Value Error",MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void Record_Click(object sender, EventArgs e)
+        {
 
         }
     }

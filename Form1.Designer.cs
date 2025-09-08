@@ -135,6 +135,7 @@
             Record.TabIndex = 8;
             Record.Text = "Record";
             Record.UseVisualStyleBackColor = true;
+            Record.Click += Record_Click;
             // 
             // label2
             // 
@@ -148,12 +149,15 @@
             // 
             // listBox1
             // 
+            listBox1.AllowDrop = true;
             listBox1.FormattingEnabled = true;
             listBox1.ItemHeight = 15;
             listBox1.Location = new Point(426, 97);
             listBox1.Name = "listBox1";
             listBox1.Size = new Size(120, 94);
             listBox1.TabIndex = 10;
+            listBox1.DragDrop += listBox1_DragDrop;
+            listBox1.DragEnter += listBox_DragEnter;
             // 
             // label3
             // 
@@ -167,12 +171,15 @@
             // 
             // listBox2
             // 
+            listBox2.AllowDrop = true;
             listBox2.FormattingEnabled = true;
             listBox2.ItemHeight = 15;
             listBox2.Location = new Point(599, 97);
             listBox2.Name = "listBox2";
             listBox2.Size = new Size(120, 94);
             listBox2.TabIndex = 12;
+            listBox2.DragDrop += listBox2_DragDrop;
+            listBox2.DragEnter += listBox_DragEnter;
             // 
             // button1
             // 
